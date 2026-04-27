@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: miroshark
+    name: lexshark
     runtime: docker
     plan: standard
     dockerfilePath: ./Dockerfile

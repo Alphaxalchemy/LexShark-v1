@@ -19,7 +19,7 @@ from ..services.webhook_service import (
 )
 from ..utils.logger import get_logger
 
-logger = get_logger('miroshark.api.settings')
+logger = get_logger('lexshark.api.settings')
 
 
 def _mask_key(key: str) -> str:

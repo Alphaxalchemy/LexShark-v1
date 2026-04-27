@@ -1,7 +1,7 @@
 """Public share landing route.
 
 Serves an HTML page at ``/share/<simulation_id>`` with the right
-Open Graph / Twitter card meta tags so links to a MiroShark simulation
+Open Graph / Twitter card meta tags so links to a LexShark simulation
 unfurl as a rich preview on Twitter/X, Discord, Slack, LinkedIn, iMessage,
 etc.
 
@@ -51,13 +51,13 @@ def _render_landing_html(
         scenario_clean = scenario.strip()
         if len(scenario_clean) > 200:
             scenario_clean = scenario_clean[:197].rstrip() + "…"
-        title = f"MiroShark · {scenario_clean}"
+        title = f"LexShark · {scenario_clean}"
     else:
-        title = "MiroShark Simulation"
+        title = "LexShark Simulation"
 
     description = (
         scenario.strip() if scenario else
-        "An autonomous social-simulation result on MiroShark — view the full belief drift, agent network, and prediction outcome."
+        "An autonomous social-simulation result on LexShark — view the full belief drift, agent network, and prediction outcome."
     )
     if len(description) > 280:
         description = description[:277].rstrip() + "…"
@@ -87,7 +87,7 @@ def _render_landing_html(
         "<meta property=\"og:image:width\" content=\"1200\">\n"
         "<meta property=\"og:image:height\" content=\"630\">\n"
         f"<meta property=\"og:url\" content=\"{spa_e}\">\n"
-        "<meta property=\"og:site_name\" content=\"MiroShark\">\n"
+        "<meta property=\"og:site_name\" content=\"LexShark\">\n"
         "\n"
         "<meta name=\"twitter:card\" content=\"summary_large_image\">\n"
         f"<meta name=\"twitter:title\" content=\"{title_e}\">\n"
@@ -110,7 +110,7 @@ def _render_landing_html(
         "</head>\n"
         "<body>\n"
         "<div class=\"wrap\">\n"
-        "  <h1>MiroShark</h1>\n"
+        "  <h1>LexShark</h1>\n"
         "  <p>Opening simulation…</p>\n"
         f"  <p><a href=\"{spa_e}\">Continue →</a></p>\n"
         "</div>\n"

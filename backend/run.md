@@ -1,4 +1,4 @@
-# MiroShark — Complete LLM Call Reference
+# LexShark — Complete LLM Call Reference
 
 Every LLM invocation in the system, in execution order. Each entry documents the exact prompt, context fed, model routing, and purpose.
 

@@ -16,7 +16,7 @@
           <!-- Description -->
           <p class="embed-dialog-desc">
             Paste the iframe below into Notion, Substack, Medium, a GitHub README, or any HTML page.
-            The widget loads live from this MiroShark instance and updates automatically as the simulation changes.
+            The widget loads live from this LexShark instance and updates automatically as the simulation changes.
           </p>
 
           <!-- Public toggle -->
@@ -63,7 +63,7 @@
                 :style="iframeStyle"
                 frameborder="0"
                 loading="lazy"
-                title="MiroShark simulation embed preview"
+                title="LexShark simulation embed preview"
               ></iframe>
             </div>
           </div>
@@ -122,7 +122,7 @@
                 :src="shareCardUrl"
                 :key="shareCardCacheBust"
                 class="share-card-preview"
-                alt="MiroShark share card preview"
+                alt="LexShark share card preview"
                 @error="onShareCardError"
               />
               <div v-else class="share-card-empty">
@@ -155,7 +155,7 @@
                 v-if="isPublic && shareCardUrl"
                 class="share-download-btn"
                 :href="shareCardUrl"
-                :download="`miroshark-${simulationId.slice(0, 12)}.png`"
+                :download="`lexshark-${simulationId.slice(0, 12)}.png`"
               >
                 ↓ Download PNG
               </a>
@@ -202,7 +202,7 @@
           <div class="embed-dialog-hint">
             <span class="hint-icon">ⓘ</span>
             The widget reads from this instance's API, so viewers must be able to reach
-            <code>{{ origin }}</code>. For public embeds, deploy MiroShark somewhere reachable from the internet.
+            <code>{{ origin }}</code>. For public embeds, deploy LexShark somewhere reachable from the internet.
           </div>
         </div>
       </div>
@@ -270,12 +270,12 @@ const embedUrl = computed(() => {
 
 const iframeSnippet = computed(() => {
   const { width, height } = currentSize.value
-  return `<iframe src="${embedUrl.value}" width="${width}" height="${height}" frameborder="0" loading="lazy" title="MiroShark simulation"></iframe>`
+  return `<iframe src="${embedUrl.value}" width="${width}" height="${height}" frameborder="0" loading="lazy" title="LexShark simulation"></iframe>`
 })
 
 const markdownSnippet = computed(() => {
   if (!embedUrl.value) return ''
-  return `[MiroShark simulation ↗](${embedUrl.value})`
+  return `[LexShark simulation ↗](${embedUrl.value})`
 })
 
 const shareCardCacheBust = ref(0)

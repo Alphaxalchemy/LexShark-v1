@@ -15,7 +15,7 @@ from typing import List, Optional, Tuple
 
 from ..config import Config
 
-logger = logging.getLogger('miroshark.reranker')
+logger = logging.getLogger('lexshark.reranker')
 
 
 class RerankerService:

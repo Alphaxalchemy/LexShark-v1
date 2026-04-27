@@ -31,7 +31,7 @@ from PIL import Image, ImageDraw, ImageFont
 CARD_W = 1200
 CARD_H = 630
 
-# Color palette mirrors the MiroShark frontend tokens
+# Color palette mirrors the LexShark frontend tokens
 # (frontend/src/views/EmbedView.vue --bg/--fg/--bullish/...).
 INK = (10, 10, 10)              # #0a0a0a — header/footer band, primary text
 INK_SOFT = (75, 75, 75)         # #4b4b4b — secondary text
@@ -41,7 +41,7 @@ PAPER_LINE = (228, 228, 228)    # subtle dividers
 BULLISH = (14, 165, 160)        # teal — high-bull consensus / "correct" badge
 NEUTRAL = (154, 160, 166)       # slate — split / mixed
 BEARISH = (240, 120, 103)       # coral — high-bear / "wrong"
-ACCENT = (234, 88, 12)          # MiroShark orange — brand accent only
+ACCENT = (234, 88, 12)          # LexShark orange — brand accent only
 
 # Anchor positions
 HEADER_H = 78
@@ -260,9 +260,9 @@ def render_share_card(summary: dict) -> bytes:
 
     # ── Header band ────────────────────────────────────────────────────────
     draw.rectangle((0, 0, CARD_W, HEADER_H), fill=INK)
-    draw.text((PAD_X, 22), "MIROSHARK", fill=PAPER, font=f_brand)
+    draw.text((PAD_X, 22), "LEXSHARK", fill=PAPER, font=f_brand)
     # Brand subtitle to the right of the wordmark.
-    brand_w = _text_width(draw, "MIROSHARK", f_brand)
+    brand_w = _text_width(draw, "LEXSHARK", f_brand)
     sub_x = PAD_X + brand_w + 18
     draw.text((sub_x, 30), "▸  Simulation share", fill=(180, 180, 180), font=f_pill)
 
@@ -371,7 +371,7 @@ def render_share_card(summary: dict) -> bytes:
 
     # ── Footer band ────────────────────────────────────────────────────────
     draw.rectangle((0, BODY_Y1, CARD_W, CARD_H), fill=INK)
-    repo_text = "github.com/aaronjmars/MiroShark"
+    repo_text = "github.com/aaronjmars/LexShark"
     draw.text((PAD_X, BODY_Y1 + 24), repo_text, fill=(220, 220, 220), font=f_footer)
 
     date_text = _format_date(summary.get("created_date") or "")

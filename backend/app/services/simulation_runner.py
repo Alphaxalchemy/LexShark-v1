@@ -22,7 +22,7 @@ from ..utils.validation import validate_simulation_id
 from .graph_memory_updater import GraphMemoryManager
 from .simulation_ipc import SimulationIPCClient
 
-logger = get_logger('miroshark.simulation_runner')
+logger = get_logger('lexshark.simulation_runner')
 
 # Flag for whether cleanup function has been registered
 _cleanup_registered = False
@@ -487,8 +487,8 @@ class SimulationRunner:
             env = os.environ.copy()
             env['PYTHONUTF8'] = '1'  # Python 3.7+ support, makes all open() default to UTF-8
             env['PYTHONIOENCODING'] = 'utf-8'  # Ensure stdout/stderr use UTF-8
-            env['MIROSHARK_SIM_DIR'] = sim_dir  # Observability: tell agents where to write events.jsonl
-            env['MIROSHARK_SIMULATION_ID'] = simulation_id  # Observability: tag Wonderwall events with sim ID
+            env['LEXSHARK_SIM_DIR'] = sim_dir  # Observability: tell agents where to write events.jsonl
+            env['LEXSHARK_SIMULATION_ID'] = simulation_id  # Observability: tag Wonderwall events with sim ID
             
             # Set working directory to simulation directory (database files etc. will be generated here)
             # Use start_new_session=True to create new process group, ensuring all child processes can be terminated via os.killpg
@@ -607,9 +607,9 @@ class SimulationRunner:
                     total = state.total_rounds or 0
                     actions = (state.twitter_actions_count or 0) + (state.reddit_actions_count or 0)
                     body = (
-                        f"{actions} events across {rounds}/{total} rounds — open MiroShark to view results."
+                        f"{actions} events across {rounds}/{total} rounds — open LexShark to view results."
                         if rounds else
-                        "Open MiroShark to view the results."
+                        "Open LexShark to view the results."
                     )
                     send_push_notification(
                         simulation_id=simulation_id,

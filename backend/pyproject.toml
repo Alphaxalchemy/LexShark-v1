@@ -1,11 +1,11 @@
 [project]
-name = "miroshark-backend"
+name = "lexshark-backend"
 version = "0.1.0"
-description = "MiroShark - A Simple and Universal Swarm Intelligence Engine, Predicting Anything"
+description = "LexShark - A Simple and Universal Swarm Intelligence Engine, Predicting Anything"
 requires-python = ">=3.11"
 license = { text = "AGPL-3.0" }
 authors = [
-    { name = "MiroShark Team" }
+    { name = "LexShark Team" }
 ]
 
 dependencies = [
@@ -56,9 +56,9 @@ dev = [
 ]
 
 [project.scripts]
-# Thin HTTP client for a running MiroShark backend (see backend/cli.py).
-# Install via `pip install -e backend/` to get `miroshark-cli` on $PATH.
-miroshark-cli = "cli:main"
+# Thin HTTP client for a running LexShark backend (see backend/cli.py).
+# Install via `pip install -e backend/` to get `lexshark-cli` on $PATH.
+lexshark-cli = "cli:main"
 
 [tool.uv]
 override-dependencies = [

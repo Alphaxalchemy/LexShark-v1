@@ -2,7 +2,7 @@
 
 The sibling `mirofish-oracle-seeds` repo exposes 484 MCP tools across 44
 oracle servers (MiCA, DORA, macro, DEX liquidity, sanctions, carbon, etc.).
-MiroShark templates can opt into a subset by declaring::
+LexShark templates can opt into a subset by declaring::
 
     "oracle_tools": [
         {"server": "feedoracle_core", "tool": "mica_status",     "args": {"token_symbol": "USDT"}},
@@ -34,7 +34,7 @@ except ImportError:  # pragma: no cover
 
 from ..utils.logger import get_logger
 
-logger = get_logger("miroshark.oracle_seed")
+logger = get_logger("lexshark.oracle_seed")
 
 
 _DEFAULT_ENDPOINT = "https://mcp.feedoracle.io/mcp"
@@ -87,7 +87,7 @@ class _MCPClient:
             {
                 "protocolVersion": "2025-03-26",
                 "capabilities": {},
-                "clientInfo": {"name": "miroshark", "version": "1.0"},
+                "clientInfo": {"name": "lexshark", "version": "1.0"},
             },
         )
 

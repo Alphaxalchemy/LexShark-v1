@@ -81,7 +81,7 @@
             </div>
             <div class="field-hint">
               Applies the full set of model slots on save. See
-              <a href="https://github.com/aaronjmars/MiroShark/blob/main/.env.example"
+              <a href="https://github.com/aaronjmars/LexShark/blob/main/.env.example"
                  target="_blank" rel="noopener">.env.example</a>
               for the exact values each preset uses.
             </div>
@@ -379,7 +379,7 @@
               e.g.
               <code>https://hooks.slack.com/services/T0…/B0…/abc</code>
               or any URL that accepts a POST.
-              See <a href="https://github.com/aaronjmars/MiroShark/blob/main/docs/WEBHOOKS.md"
+              See <a href="https://github.com/aaronjmars/LexShark/blob/main/docs/WEBHOOKS.md"
                      target="_blank" rel="noopener">the webhook docs</a>
               for the payload schema.
             </div>
@@ -391,7 +391,7 @@
               v-model="form.integrations.webhook.public_base_url"
               class="field-input"
               type="text"
-              placeholder="https://miroshark.app"
+              placeholder="https://lexshark.app"
               autocomplete="off"
               spellcheck="false"
             />
@@ -432,7 +432,7 @@
           </div>
 
           <div class="ai-intro">
-            Wire MiroShark's knowledge graph into Claude Desktop, Cursor, Windsurf,
+            Wire LexShark's knowledge graph into Claude Desktop, Cursor, Windsurf,
             or Continue. Pick your client, paste the snippet, restart the editor.
           </div>
 

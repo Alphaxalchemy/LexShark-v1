@@ -1,37 +1,37 @@
 <p align="center">
-  <img src="./docs/images/miroshark.jpg" alt="MiroShark" width="120" />
+  <img src="./docs/images/lexshark.jpg" alt="LexShark" width="120" />
 </p>
 
-<h1 align="center">MiroShark</h1>
+<h1 align="center">LexShark</h1>
 
 <p align="center">
-  <a href="https://github.com/aaronjmars/MiroShark/stargazers"><img src="https://img.shields.io/github/stars/aaronjmars/MiroShark?style=flat-square&logo=github" alt="GitHub stars"></a>
-  <a href="https://github.com/aaronjmars/MiroShark/network/members"><img src="https://img.shields.io/github/forks/aaronjmars/MiroShark?style=flat-square&logo=github" alt="GitHub forks"></a>
-  <a href="https://x.com/miroshark_"><img src="https://img.shields.io/badge/Follow-%40miroshark__-black?style=flat-square&logo=x&labelColor=000000" alt="Follow on X"></a>
-  <a href="https://bankr.bot/discover/0xd7bc6a05a56655fb2052f742b012d1dfd66e1ba3"><img src="https://img.shields.io/badge/MiroShark%20on-Bankr-orange?style=flat-square&labelColor=1a1a2e" alt="MiroShark on Bankr"></a>
+  <a href="https://github.com/aaronjmars/LexShark/stargazers"><img src="https://img.shields.io/github/stars/aaronjmars/LexShark?style=flat-square&logo=github" alt="GitHub stars"></a>
+  <a href="https://github.com/aaronjmars/LexShark/network/members"><img src="https://img.shields.io/github/forks/aaronjmars/LexShark?style=flat-square&logo=github" alt="GitHub forks"></a>
+  <a href="https://x.com/lexshark_"><img src="https://img.shields.io/badge/Follow-%40lexshark__-black?style=flat-square&logo=x&labelColor=000000" alt="Follow on X"></a>
+  <a href="https://bankr.bot/discover/0xd7bc6a05a56655fb2052f742b012d1dfd66e1ba3"><img src="https://img.shields.io/badge/LexShark%20on-Bankr-orange?style=flat-square&labelColor=1a1a2e" alt="LexShark on Bankr"></a>
 </p>
 
 <p align="center">
   <strong>Simulate anything, for $1 &amp; less than 10 min — Universal Swarm Intelligence Engine</strong><br>
-  Drop in anything — a press release, a news headline, a policy draft, a question you can't answer, a historical what-if — and MiroShark spawns hundreds of agents that react to it hour by hour. Posting, arguing, trading, changing their minds.
+  Drop in anything — a press release, a news headline, a policy draft, a question you can't answer, a historical what-if — and LexShark spawns hundreds of agents that react to it hour by hour. Posting, arguing, trading, changing their minds.
 </p>
 
 <p align="center">
-  <img src="./docs/images/miroshark.gif" alt="MiroShark Demo" />
+  <img src="./docs/images/lexshark.gif" alt="LexShark Demo" />
 </p>
 
 ---
 
 ## What it does
 
-- You bring a scenario. MiroShark builds the world around it.
+- You bring a scenario. LexShark builds the world around it.
 - Hundreds of grounded agents. Twitter, Reddit, and a prediction market. Hour by hour.
 - Chat with any of them. Drop breaking news mid-run. Fork the timeline.
 - Get a report on what happened, citing actual posts and trades.
 
 ## Quick start
 
-The recommended path: **one [OpenRouter](https://openrouter.ai/) key + the `./miroshark` launcher.** First simulation in ~10 min, ~$1 (Cheap preset) to ~$3.50 (Best preset).
+The recommended path: **one [OpenRouter](https://openrouter.ai/) key + the `./lexshark` launcher.** First simulation in ~10 min, ~$1 (Cheap preset) to ~$3.50 (Best preset).
 
 **Prereqs** — Python 3.11+, Node 18+, Neo4j, and an [OpenRouter key](https://openrouter.ai/).
 
@@ -45,10 +45,10 @@ Install Neo4j — the launcher starts it for you:
 Then:
 
 ```bash
-git clone https://github.com/aaronjmars/MiroShark.git && cd MiroShark
+git clone https://github.com/aaronjmars/LexShark.git && cd LexShark
 cp .env.example .env
 # Open .env and paste your OpenRouter key into the Best or Cheap preset block
-./miroshark
+./lexshark
 ```
 
 The launcher checks dependencies, starts Neo4j, installs frontend + backend, and serves `:3000` + `:5001`. Ctrl+C stops everything. Open `http://localhost:3000` and drop in a document.
@@ -56,7 +56,7 @@ The launcher checks dependencies, starts Neo4j, installs frontend + backend, and
 **Other paths** — [one-click Railway / Render deploy](docs/INSTALL.md#one-click-cloud), [Docker + Ollama](docs/INSTALL.md#option-b-docker--local-ollama), [manual Ollama](docs/INSTALL.md#option-c-manual--local-ollama), [Claude Code CLI](docs/INSTALL.md#option-d-claude-code-no-api-key) — all in **[docs/INSTALL.md](docs/INSTALL.md)**.
 
 <p align="center">
-  <img src="./docs/images/miroshark-overview.jpg" alt="MiroShark Overview" />
+  <img src="./docs/images/lexshark-overview.jpg" alt="LexShark Overview" />
 </p>
 
 ## Features
@@ -65,7 +65,7 @@ The launcher checks dependencies, starts Neo4j, installs frontend + backend, and
 |---|---|
 | **Smart Setup** | Drop in a doc → three auto-generated Bull / Bear / Neutral scenarios in ~2s |
 | **What's Trending** | Pick a live news item from RSS feeds; pre-fills the scenario in one click |
-| **Just Ask** | Type a question with no document — MiroShark researches and writes the seed briefing |
+| **Just Ask** | Type a question with no document — LexShark researches and writes the seed briefing |
 | **Counterfactual Branching** | Fork a running simulation with an injected event ("what if the CEO resigns in round 24?") |
 | **Director Mode** | Inject breaking news into the *current* timeline without forking |
 | **Preset Templates** | 6 benchmarked scenarios: crypto launch, corporate crisis, political debate, product announcement, campus controversy, historical what-if |
@@ -124,7 +124,7 @@ Each feature is documented in **[docs/FEATURES.md](docs/FEATURES.md)**.
 | [Architecture](docs/ARCHITECTURE.md) | Simulation engine, memory pipeline, graph retrieval |
 | [Features](docs/FEATURES.md) | Deep dive on every feature in the table above |
 | [HTTP API](docs/API.md) | Every endpoint, grouped by concern — plus interactive Swagger UI at `/api/docs` and a spec at `/api/openapi.yaml` |
-| [CLI](docs/CLI.md) | `miroshark-cli` reference |
+| [CLI](docs/CLI.md) | `lexshark-cli` reference |
 | [MCP](docs/MCP.md) | Claude Desktop / Cursor / Windsurf / Continue integration + report agent tools (auto-generated snippets in Settings → AI Integration) |
 | [Webhooks](docs/WEBHOOKS.md) | Completion webhook payload, headers, delivery semantics, Slack/Discord/Zapier/n8n recipes |
 | [Observability](docs/OBSERVABILITY.md) | Debug panel, event stream, logging |
@@ -138,4 +138,4 @@ Support the project: `0xd7bc6a05a56655fb2052f742b012d1dfd66e1ba3`
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=aaronjmars/miroshark&type=Date)](https://www.star-history.com/#aaronjmars/miroshark&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=aaronjmars/lexshark&type=Date)](https://www.star-history.com/#aaronjmars/lexshark&Date)

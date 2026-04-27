@@ -175,7 +175,7 @@ class SocialAgent(ChatAgent):
         base_url = _os.environ.get('OPENAI_API_BASE_URL', '')
         if 'openrouter' in base_url:
             try:
-                sim_id = _os.environ.get('MIROSHARK_SIMULATION_ID', '')
+                sim_id = _os.environ.get('LEXSHARK_SIMULATION_ID', '')
                 agent_name = str(getattr(self.user_info, 'name', ''))[:64]
                 config = self.model_backend.model_config_dict
                 extra = config.get('extra_body', {})
@@ -261,7 +261,7 @@ class SocialAgent(ChatAgent):
             import uuid as _uuid
             from datetime import datetime as _dt
 
-            log_prompts = _os.environ.get('MIROSHARK_LOG_PROMPTS', 'false').lower() == 'true'
+            log_prompts = _os.environ.get('LEXSHARK_LOG_PROMPTS', 'false').lower() == 'true'
 
             llm_response_text = None
             if response and hasattr(response, 'msgs') and response.msgs:
@@ -302,7 +302,7 @@ class SocialAgent(ChatAgent):
             }
 
             # Try to find the simulation events.jsonl via CWD or env
-            sim_dir = _os.environ.get('MIROSHARK_SIM_DIR', '.')
+            sim_dir = _os.environ.get('LEXSHARK_SIM_DIR', '.')
             events_path = _os.path.join(sim_dir, 'events.jsonl')
             with open(events_path, 'a', encoding='utf-8') as f:
                 f.write(_json.dumps(event, ensure_ascii=False, default=str) + '\n')
@@ -319,7 +319,7 @@ class SocialAgent(ChatAgent):
             from datetime import datetime as _dt
 
             latency_ms = (_time.time() - start_time) * 1000
-            log_prompts = _os.environ.get('MIROSHARK_LOG_PROMPTS', 'false').lower() == 'true'
+            log_prompts = _os.environ.get('LEXSHARK_LOG_PROMPTS', 'false').lower() == 'true'
 
             # Extract model name from environment (set by simulation runner)
             model = _os.environ.get('WONDERWALL_MODEL_NAME') or _os.environ.get('LLM_MODEL_NAME', 'unknown')
@@ -367,7 +367,7 @@ class SocialAgent(ChatAgent):
             if log_prompts:
                 data['messages'] = openai_messages
 
-            sim_id = _os.environ.get('MIROSHARK_SIMULATION_ID')
+            sim_id = _os.environ.get('LEXSHARK_SIMULATION_ID')
 
             event = {
                 'event_id': f'evt_{_uuid.uuid4().hex[:12]}',
@@ -382,7 +382,7 @@ class SocialAgent(ChatAgent):
                 'data': data,
             }
 
-            sim_dir = _os.environ.get('MIROSHARK_SIM_DIR', '.')
+            sim_dir = _os.environ.get('LEXSHARK_SIM_DIR', '.')
             events_path = _os.path.join(sim_dir, 'events.jsonl')
             with open(events_path, 'a', encoding='utf-8') as f:
                 f.write(_json.dumps(event, ensure_ascii=False, default=str) + '\n')

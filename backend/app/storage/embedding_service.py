@@ -17,7 +17,7 @@ import requests
 
 from ..config import Config
 
-logger = logging.getLogger('miroshark.embedding')
+logger = logging.getLogger('lexshark.embedding')
 
 
 class EmbeddingService:
@@ -164,10 +164,10 @@ class EmbeddingService:
         """HTTP POST with retry logic."""
         headers = {
             "Content-Type": "application/json",
-            "HTTP-Referer": "https://github.com/aaronjmars/MiroShark",
-            "X-OpenRouter-Title": "MiroShark - Universal Swarm Intelligence Engine",
+            "HTTP-Referer": "https://github.com/aaronjmars/LexShark",
+            "X-OpenRouter-Title": "LexShark - Universal Swarm Intelligence Engine",
             "X-OpenRouter-Categories": "roleplay,personal-agent",
-            "User-Agent": "MiroShark/1.0 (EmbeddingService)",
+            "User-Agent": "LexShark/1.0 (EmbeddingService)",
         }
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"

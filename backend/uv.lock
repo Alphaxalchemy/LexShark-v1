@@ -1242,7 +1242,7 @@ wheels = [
 ]
 
 [[package]]
-name = "miroshark-backend"
+name = "lexshark-backend"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

@@ -170,7 +170,7 @@ class _MCPProcess:
             {
                 "protocolVersion": "2025-03-26",
                 "capabilities": {},
-                "clientInfo": {"name": "miroshark-runner", "version": "1.0"},
+                "clientInfo": {"name": "lexshark-runner", "version": "1.0"},
             },
             timeout=timeout,
         )

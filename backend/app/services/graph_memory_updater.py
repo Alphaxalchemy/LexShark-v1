@@ -10,7 +10,7 @@ from queue import Queue, Empty
 from ..utils.logger import get_logger
 from ..storage import GraphStorage
 
-logger = get_logger('miroshark.graph_memory_updater')
+logger = get_logger('lexshark.graph_memory_updater')
 
 
 @dataclass

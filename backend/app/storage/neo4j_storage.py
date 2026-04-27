@@ -29,7 +29,7 @@ from .ner_extractor import NERExtractor
 from .search_service import SearchService
 from . import neo4j_schema
 
-logger = logging.getLogger('miroshark.neo4j_storage')
+logger = logging.getLogger('lexshark.neo4j_storage')
 
 
 class Neo4jStorage(GraphStorage):

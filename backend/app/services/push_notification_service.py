@@ -14,7 +14,7 @@ from typing import Dict, Any, Optional, List
 
 from ..utils.logger import get_logger
 
-logger = get_logger('miroshark.push_notification')
+logger = get_logger('lexshark.push_notification')
 
 _UPLOADS_DIR = os.path.join(os.path.dirname(__file__), '../../uploads')
 # SECURITY: contains the VAPID private key in plaintext. Do not expose the
@@ -191,7 +191,7 @@ def send_push_notification(
                     subscription_info=sub,
                     data=payload,
                     vapid_private_key=keys['private_key'],
-                    vapid_claims={'sub': 'mailto:noreply@miroshark.app'},
+                    vapid_claims={'sub': 'mailto:noreply@lexshark.app'},
                 )
                 logger.info(f"Push notification sent for simulation {simulation_id}")
             except Exception as exc:

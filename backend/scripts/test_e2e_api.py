@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-End-to-end API test — exercises the full MiroShark pipeline via HTTP.
+End-to-end API test — exercises the full LexShark pipeline via HTTP.
 
 Usage:
     1. Start Neo4j:   docker compose up neo4j -d
@@ -26,7 +26,7 @@ from datetime import datetime
 
 # ── Configuration ──
 
-BASE_URL = os.environ.get("MIROSHARK_API_URL", "http://localhost:5001")
+BASE_URL = os.environ.get("LEXSHARK_API_URL", "http://localhost:5001")
 
 _scripts_dir = os.path.dirname(os.path.abspath(__file__))
 _backend_dir = os.path.abspath(os.path.join(_scripts_dir, '..'))
@@ -437,7 +437,7 @@ def phase7_retrieve_report(report_id):
 
 def main():
     print(f"\n{Colors.BOLD}{'#'*60}")
-    print(f"  MiroShark — End-to-End API Test")
+    print(f"  LexShark — End-to-End API Test")
     print(f"  API: {BASE_URL}")
     print(f"  PDF: {os.path.basename(PDF_PATH)}")
     print(f"  Rounds: {MAX_SIM_ROUNDS}")

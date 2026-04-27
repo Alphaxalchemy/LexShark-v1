@@ -1,17 +1,17 @@
 # Webhooks
 
-MiroShark fires an outbound HTTP **POST** to a URL of your choosing the moment a simulation reaches a terminal state — `completed` or `failed`. The payload includes the scenario, final consensus, quality assessment, and a public share-card URL so consumers like Slack and Discord auto-unfurl with a rich preview.
+LexShark fires an outbound HTTP **POST** to a URL of your choosing the moment a simulation reaches a terminal state — `completed` or `failed`. The payload includes the scenario, final consensus, quality assessment, and a public share-card URL so consumers like Slack and Discord auto-unfurl with a rich preview.
 
-> **Tip:** open MiroShark → **Settings → Integrations · Webhook** to paste your URL and fire a test event without leaving the app. The same URL is read by the runner for live runs.
+> **Tip:** open LexShark → **Settings → Integrations · Webhook** to paste your URL and fire a test event without leaving the app. The same URL is read by the runner for live runs.
 
 ---
 
 ## Why a webhook
 
-The completion webhook is the integration surface for everything that lives outside MiroShark itself:
+The completion webhook is the integration surface for everything that lives outside LexShark itself:
 
 - **Slack / Discord / Teams** — paste an Incoming Webhook URL; chat channels light up the moment a long simulation finishes, with the share-card image inline.
-- **Zapier / Make / n8n / IFTTT** — point the Zap/Scenario/Workflow at MiroShark and fan out from there: email digests, Notion rows, Airtable records, Google Sheet updates, custom dashboards.
+- **Zapier / Make / n8n / IFTTT** — point the Zap/Scenario/Workflow at LexShark and fan out from there: email digests, Notion rows, Airtable records, Google Sheet updates, custom dashboards.
 - **Custom apps** — your own Cloud Run / Lambda / Express endpoint receives the JSON; do whatever you like with it (kick off downstream analysis, append to a queue, write to BigQuery, …).
 
 No bot, no OAuth, no hosted infrastructure. One URL field.
@@ -20,16 +20,16 @@ No bot, no OAuth, no hosted infrastructure. One URL field.
 
 ## Configuration
 
-Either set environment variables before launching MiroShark:
+Either set environment variables before launching LexShark:
 
 ```bash
 WEBHOOK_URL=https://hooks.slack.com/services/T0XXX/B0YYY/abcSECRETxyz
-PUBLIC_BASE_URL=https://miroshark.app           # optional, see below
+PUBLIC_BASE_URL=https://lexshark.app           # optional, see below
 ```
 
 …or open **Settings → Integrations · Webhook** and paste the URL there. Settings changes apply at runtime — no restart.
 
-`PUBLIC_BASE_URL` is the publicly-reachable base of your MiroShark deployment (e.g. `https://miroshark.app`). When set, the payload contains absolute `share_url` and `share_card_url` fields so Slack / Discord auto-unfurl with the simulation card. Leave it blank if you only need relative paths and your consumer can build absolute URLs itself.
+`PUBLIC_BASE_URL` is the publicly-reachable base of your LexShark deployment (e.g. `https://lexshark.app`). When set, the payload contains absolute `share_url` and `share_card_url` fields so Slack / Discord auto-unfurl with the simulation card. Leave it blank if you only need relative paths and your consumer can build absolute URLs itself.
 
 ---
 
@@ -53,8 +53,8 @@ PUBLIC_BASE_URL=https://miroshark.app           # optional, see below
   "resolution_outcome": "YES",
   "share_path": "/share/sim_abc123def456",
   "share_card_path": "/api/simulation/sim_abc123def456/share-card.png",
-  "share_url": "https://miroshark.app/share/sim_abc123def456",
-  "share_card_url": "https://miroshark.app/api/simulation/sim_abc123def456/share-card.png",
+  "share_url": "https://lexshark.app/share/sim_abc123def456",
+  "share_card_url": "https://lexshark.app/api/simulation/sim_abc123def456/share-card.png",
   "created_at": "2026-04-26T10:12:34",
   "completed_at": "2026-04-26T10:35:11",
   "parent_simulation_id": null,
@@ -65,7 +65,7 @@ PUBLIC_BASE_URL=https://miroshark.app           # optional, see below
 | Field | Type | Notes |
 |---|---|---|
 | `event` | string | `simulation.completed`, `simulation.failed`, or `simulation.test` |
-| `sim_id` | string | Stable identifier — also in the `X-MiroShark-Sim-Id` header |
+| `sim_id` | string | Stable identifier — also in the `X-LexShark-Sim-Id` header |
 | `scenario` | string | Truncated to 280 characters with a Unicode ellipsis |
 | `status` | string | `completed`, `failed`, or `test` |
 | `current_round` | int | Last completed round at completion time |
@@ -81,7 +81,7 @@ PUBLIC_BASE_URL=https://miroshark.app           # optional, see below
 | `created_at` | string \| null | ISO 8601, simulation creation time |
 | `completed_at` | string \| null | ISO 8601, terminal-state time |
 | `parent_simulation_id` | string \| null | Set when this run was forked from another |
-| `fired_at` | string | ISO 8601 with timezone, when the webhook left MiroShark |
+| `fired_at` | string | ISO 8601 with timezone, when the webhook left LexShark |
 | `error` | string \| absent | Only on `simulation.failed` — truncated to 1000 chars |
 | `test` | bool \| absent | `true` only on the `simulation.test` event |
 
@@ -90,9 +90,9 @@ PUBLIC_BASE_URL=https://miroshark.app           # optional, see below
 | Header | Value |
 |---|---|
 | `Content-Type` | `application/json; charset=utf-8` |
-| `User-Agent` | `MiroShark-Webhook/1.0` |
-| `X-MiroShark-Event` | The same value as `event` |
-| `X-MiroShark-Sim-Id` | The same value as `sim_id` |
+| `User-Agent` | `LexShark-Webhook/1.0` |
+| `X-LexShark-Event` | The same value as `event` |
+| `X-LexShark-Sim-Id` | The same value as `sim_id` |
 
 ---
 
@@ -112,7 +112,7 @@ PUBLIC_BASE_URL=https://miroshark.app           # optional, see below
 
 ```bash
 WEBHOOK_URL=https://hooks.slack.com/services/T0XXX/B0YYY/abcSECRETxyz
-PUBLIC_BASE_URL=https://miroshark.example.com
+PUBLIC_BASE_URL=https://lexshark.example.com
 ```
 
 The Slack message will unfurl `share_url` automatically into the OG card produced by `GET /api/simulation/<id>/share-card.png` (1200×630 PNG with scenario, consensus split, and quality badge). No additional formatting needed.
@@ -121,7 +121,7 @@ The Slack message will unfurl `share_url` automatically into the OG card produce
 
 ```bash
 WEBHOOK_URL=https://discord.com/api/webhooks/123456789/abcSECRETxyz
-PUBLIC_BASE_URL=https://miroshark.example.com
+PUBLIC_BASE_URL=https://lexshark.example.com
 ```
 
 Discord channel webhooks accept the same JSON body. The `share_url` unfurls in the channel.
@@ -137,7 +137,7 @@ from fastapi import FastAPI, Request
 
 app = FastAPI()
 
-@app.post("/miroshark-webhook")
+@app.post("/lexshark-webhook")
 async def receive(req: Request):
     payload = await req.json()
     if payload["event"] == "simulation.completed":
@@ -177,5 +177,5 @@ Omit the body to test the currently saved `WEBHOOK_URL`.
 ## Security notes
 
 - The full webhook URL is treated as a secret — `GET /api/settings` only returns the masked form (`https://hooks.slack.com/***`). The path is never echoed back.
-- Webhook calls go straight from your MiroShark instance to your endpoint — no Anthropic or third-party hop.
+- Webhook calls go straight from your LexShark instance to your endpoint — no Anthropic or third-party hop.
 - Validation rejects any URL that doesn't start with `http://` or `https://`. JavaScript / file / FTP URLs are blocked at the API layer.

@@ -10,7 +10,7 @@ from . import templates_bp
 from ..utils.logger import get_logger
 from ..services.oracle_seed import resolve_oracle_tools
 
-logger = get_logger('miroshark.api.templates')
+logger = get_logger('lexshark.api.templates')
 
 TEMPLATES_DIR = os.path.join(os.path.dirname(__file__), '..', 'preset_templates')
 

@@ -2,12 +2,12 @@
   <div class="home-container">
     <!-- Top Navigation Bar -->
     <nav class="navbar">
-      <div class="nav-brand">MIROSHARK</div>
+      <div class="nav-brand">LEXSHARK</div>
       <div class="nav-links">
         <router-link to="/explore" class="explore-link" title="Browse public simulations">
           <span class="compass">◎</span> Explore
         </router-link>
-        <a href="https://github.com/aaronjmars/MiroShark" target="_blank" class="github-link">
+        <a href="https://github.com/aaronjmars/LexShark" target="_blank" class="github-link">
           GitHub <span class="arrow">↗</span>
         </a>
         <button class="settings-btn" @click="settingsOpen = true" title="Settings">
@@ -53,7 +53,7 @@
 
         <div class="hero-desc">
           <p>
-            Drop in anything — a press release, a news headline, a policy draft, a question you can't answer, a historical what-if — and <span class="highlight-bold">MiroShark</span> spawns <span class="highlight-orange">hundreds of agents</span> that react to it hour by hour. Posting, arguing, trading, changing their minds.
+            Drop in anything — a press release, a news headline, a policy draft, a question you can't answer, a historical what-if — and <span class="highlight-bold">LexShark</span> spawns <span class="highlight-orange">hundreds of agents</span> that react to it hour by hour. Posting, arguing, trading, changing their minds.
           </p>
           <p class="slogan-text">
             Don't predict the future. Simulate it<span class="blinking-cursor">_</span>
@@ -91,7 +91,7 @@
                 <span class="step-num">01</span>
                 <div class="step-info">
                   <div class="step-title">You bring a scenario</div>
-                  <div class="step-desc">MiroShark builds the world around it — extracts actors, stakes, and open questions from your input.</div>
+                  <div class="step-desc">LexShark builds the world around it — extracts actors, stakes, and open questions from your input.</div>
                 </div>
               </div>
               <div class="workflow-item">
@@ -285,7 +285,7 @@
                   rows="6"
                   :disabled="loading"
                 ></textarea>
-                <div class="model-badge">Engine: MiroShark-V1.0</div>
+                <div class="model-badge">Engine: LexShark-V1.0</div>
               </div>
             </div>
 
@@ -523,7 +523,7 @@ const runAskMode = async () => {
       return
     }
     const d = res.data
-    const synthUrl = `miroshark://ask/${encodeURIComponent(q.slice(0, 64))}`
+    const synthUrl = `lexshark://ask/${encodeURIComponent(q.slice(0, 64))}`
     // Don't duplicate if re-run.
     const idx = urlDocs.value.findIndex(x => x.url === synthUrl)
     const payload = {
@@ -581,10 +581,10 @@ const truncate = (s, max) => {
 // Split docs by origin — Ask-synthesized briefings show under Just Ask,
 // real URL fetches show under URL Import.
 const askDocs = computed(() =>
-  urlDocs.value.filter(d => typeof d.url === 'string' && d.url.startsWith('miroshark://ask/'))
+  urlDocs.value.filter(d => typeof d.url === 'string' && d.url.startsWith('lexshark://ask/'))
 )
 const fetchedDocs = computed(() =>
-  urlDocs.value.filter(d => !(typeof d.url === 'string' && d.url.startsWith('miroshark://ask/')))
+  urlDocs.value.filter(d => !(typeof d.url === 'string' && d.url.startsWith('lexshark://ask/')))
 )
 
 // Start simulation - navigate immediately, API calls happen on the Process page

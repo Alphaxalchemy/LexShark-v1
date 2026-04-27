@@ -60,10 +60,10 @@ from typing import Any, Dict, Optional, Tuple
 
 from ..utils.logger import get_logger
 
-logger = get_logger('miroshark.webhook')
+logger = get_logger('lexshark.webhook')
 
 
-WEBHOOK_USER_AGENT = "MiroShark-Webhook/1.0"
+WEBHOOK_USER_AGENT = "LexShark-Webhook/1.0"
 WEBHOOK_TIMEOUT_SECONDS = 5.0
 WEBHOOK_MAX_SCENARIO_CHARS = 280
 
@@ -305,8 +305,8 @@ def _post_json(url: str, payload: Dict[str, Any], timeout: float) -> Tuple[bool,
         headers={
             'Content-Type': 'application/json; charset=utf-8',
             'User-Agent': WEBHOOK_USER_AGENT,
-            'X-MiroShark-Event': payload.get('event', 'simulation.unknown'),
-            'X-MiroShark-Sim-Id': payload.get('sim_id', ''),
+            'X-LexShark-Event': payload.get('event', 'simulation.unknown'),
+            'X-LexShark-Sim-Id': payload.get('sim_id', ''),
         },
     )
 
@@ -425,7 +425,7 @@ def send_test_webhook(url: str, base_url: Optional[str] = None) -> Dict[str, Any
     payload = {
         "event": "simulation.test",
         "sim_id": "sim_test_event",
-        "scenario": "Test event from MiroShark — your webhook is configured correctly.",
+        "scenario": "Test event from LexShark — your webhook is configured correctly.",
         "status": "test",
         "current_round": 0,
         "total_rounds": 0,

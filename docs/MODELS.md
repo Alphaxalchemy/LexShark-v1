@@ -41,15 +41,15 @@ Claude reports, Haiku personas, cheap Wonderwall. Best report quality at reasona
 
 > Cheap preset uses `openai/text-embedding-3-large` (truncated to 768 dims via Matryoshka) and `x-ai/grok-4.1-fast:online` for web research. Best preset inherits the same embedding + web-search defaults.
 >
-> **Latency note** — every OpenRouter call goes through `LLMClient`, which injects `reasoning: {enabled: false}` into `extra_body` by default. Turn it off with `LLM_DISABLE_REASONING=false` only if a specific slot benefits from chain-of-thought (rare for MiroShark's structured prompts).
+> **Latency note** — every OpenRouter call goes through `LLMClient`, which injects `reasoning: {enabled: false}` into `extra_body` by default. Turn it off with `LLM_DISABLE_REASONING=false` only if a specific slot benefits from chain-of-thought (rare for LexShark's structured prompts).
 
 ## Local mode (Ollama)
 
-> **Context override required.** Ollama defaults to 4096 tokens, but MiroShark prompts need 10–30k. Create a custom Modelfile:
+> **Context override required.** Ollama defaults to 4096 tokens, but LexShark prompts need 10–30k. Create a custom Modelfile:
 >
 > ```bash
 > printf 'FROM qwen3:14b\nPARAMETER num_ctx 32768' > Modelfile
-> ollama create mirosharkai -f Modelfile
+> ollama create lexsharkai -f Modelfile
 > ```
 
 | Model | VRAM | Speed | Notes |

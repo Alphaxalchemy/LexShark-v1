@@ -248,5 +248,5 @@ def test_landing_html_for_private_sim_omits_scenario():
         card_url="https://example.com/api/simulation/sim_private/share-card.png",
     )
 
-    assert "MiroShark Simulation" in html  # generic title
+    assert "LexShark Simulation" in html  # generic title
     assert 'property="og:image"' in html  # card URL still present

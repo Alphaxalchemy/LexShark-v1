@@ -114,11 +114,11 @@ def test_payload_includes_absolute_urls_when_base_set(populated_sim_dir: Path):
         "sim_xyz",
         "completed",
         str(populated_sim_dir),
-        base_url="https://miroshark.app/",  # trailing slash should be stripped
+        base_url="https://lexshark.app/",  # trailing slash should be stripped
     )
 
-    assert payload["share_url"] == "https://miroshark.app/share/sim_xyz"
-    assert payload["share_card_url"] == "https://miroshark.app/api/simulation/sim_xyz/share-card.png"
+    assert payload["share_url"] == "https://lexshark.app/share/sim_xyz"
+    assert payload["share_card_url"] == "https://lexshark.app/api/simulation/sim_xyz/share-card.png"
 
 
 def test_payload_truncates_long_scenario(tmp_path: Path):
@@ -420,7 +420,7 @@ def test_test_webhook_posts_sample_payload():
     with patch.object(webhook_service, '_post_json', side_effect=capture):
         result = webhook_service.send_test_webhook(
             "https://example.com/hook",
-            base_url="https://miroshark.app",
+            base_url="https://lexshark.app",
         )
 
     assert result["ok"] is True
@@ -428,7 +428,7 @@ def test_test_webhook_posts_sample_payload():
     assert captured["url"] == "https://example.com/hook"
     assert captured["payload"]["event"] == "simulation.test"
     assert captured["payload"]["test"] is True
-    assert captured["payload"]["share_url"].startswith("https://miroshark.app/share/")
+    assert captured["payload"]["share_url"].startswith("https://lexshark.app/share/")
 
 
 # ── Sanity that the runner's import path still works ──────────────────────

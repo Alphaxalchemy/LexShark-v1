@@ -29,7 +29,7 @@ from . import docs_bp
 from ..utils.logger import get_logger
 
 
-logger = get_logger("miroshark.api.docs")
+logger = get_logger("lexshark.api.docs")
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -57,7 +57,7 @@ def _read_spec_bytes() -> bytes:
         return (
             b"openapi: 3.1.0\n"
             b"info:\n"
-            b"  title: MiroShark HTTP API\n"
+            b"  title: LexShark HTTP API\n"
             b"  version: \"unknown\"\n"
             b"  description: openapi.yaml not found in this build.\n"
             b"paths: {}\n"
@@ -80,7 +80,7 @@ def _spec_as_dict() -> dict:
         return {
             "openapi": "3.1.0",
             "info": {
-                "title": "MiroShark HTTP API",
+                "title": "LexShark HTTP API",
                 "version": "unknown",
                 "description": "PyYAML is required to render the JSON form of this spec. "
                                "Install with `pip install pyyaml` or fetch /api/openapi.yaml instead.",
@@ -99,7 +99,7 @@ def _spec_as_dict() -> dict:
         return {
             "openapi": "3.1.0",
             "info": {
-                "title": "MiroShark HTTP API",
+                "title": "LexShark HTTP API",
                 "version": "unknown",
                 "description": f"openapi.yaml failed to parse: {exc}. Fix the spec or fetch the YAML form.",
             },
@@ -127,15 +127,15 @@ def _swagger_ui_html(spec_url: str) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MiroShark · API Reference</title>
+  <title>LexShark · API Reference</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@{_SWAGGER_UI_VERSION}/swagger-ui.css">
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=">
   <style>
     html, body {{ margin: 0; padding: 0; background: #0a0a0a; }}
-    /* Slim down the Swagger UI top bar so the page reads as part of MiroShark
+    /* Slim down the Swagger UI top bar so the page reads as part of LexShark
        rather than a generic Swagger demo. */
     .swagger-ui .topbar {{ display: none; }}
-    .miroshark-banner {{
+    .lexshark-banner {{
       background: linear-gradient(180deg, #0a0a0a, #181818);
       color: #fafafa;
       padding: 18px 24px;
@@ -147,7 +147,7 @@ def _swagger_ui_html(spec_url: str) -> str:
       flex-wrap: wrap;
       gap: 12px;
     }}
-    .miroshark-banner h1 {{
+    .lexshark-banner h1 {{
       font-size: 14px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -155,23 +155,23 @@ def _swagger_ui_html(spec_url: str) -> str:
       opacity: 0.7;
       font-weight: 700;
     }}
-    .miroshark-banner a {{
+    .lexshark-banner a {{
       color: #ea580c;
       text-decoration: none;
       font-size: 13px;
       margin-left: 16px;
     }}
-    .miroshark-banner a:hover {{ text-decoration: underline; }}
+    .lexshark-banner a:hover {{ text-decoration: underline; }}
   </style>
 </head>
 <body>
-  <header class="miroshark-banner">
-    <h1>MiroShark · API Reference</h1>
+  <header class="lexshark-banner">
+    <h1>LexShark · API Reference</h1>
     <nav>
       <a href="/api/openapi.yaml">openapi.yaml</a>
       <a href="/api/openapi.json">openapi.json</a>
-      <a href="https://github.com/aaronjmars/MiroShark/blob/main/docs/API.md" target="_blank" rel="noopener">docs/API.md</a>
-      <a href="https://github.com/aaronjmars/MiroShark" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/aaronjmars/LexShark/blob/main/docs/API.md" target="_blank" rel="noopener">docs/API.md</a>
+      <a href="https://github.com/aaronjmars/LexShark" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </header>
   <div id="swagger-ui"></div>
@@ -208,7 +208,7 @@ def _swagger_ui_html(spec_url: str) -> str:
 
 @docs_bp.route("/docs", methods=["GET"])
 def render_swagger_ui():
-    """Render Swagger UI for the MiroShark HTTP API."""
+    """Render Swagger UI for the LexShark HTTP API."""
     body = _swagger_ui_html(spec_url="/api/openapi.yaml")
     response = Response(body, mimetype="text/html; charset=utf-8")
     # Short cache so tweaks to the doc page (rare) propagate quickly while

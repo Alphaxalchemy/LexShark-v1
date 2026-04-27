@@ -1,5 +1,5 @@
 """
-URL fetching and text extraction utility for MiroShark document ingestion.
+URL fetching and text extraction utility for LexShark document ingestion.
 
 Primary path: ask the configured web-search LLM (WEB_SEARCH_MODEL, e.g.
 `x-ai/grok-4.1-fast:online`) to read the URL and return the main readable
@@ -22,7 +22,7 @@ from ..config import Config
 from ..utils.llm_client import create_llm_client
 from ..utils.logger import get_logger
 
-logger = get_logger("miroshark.url_fetcher")
+logger = get_logger("lexshark.url_fetcher")
 
 
 def _check_ip(ip_str: str) -> None:

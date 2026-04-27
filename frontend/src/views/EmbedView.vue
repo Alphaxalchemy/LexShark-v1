@@ -11,7 +11,7 @@
     <div v-else-if="error" class="embed-state embed-error">
       <span>{{ error }}</span>
       <a class="embed-footer-link" :href="simulationUrl" target="_blank" rel="noopener">
-        Open on MiroShark ↗
+        Open on LexShark ↗
       </a>
     </div>
 
@@ -80,7 +80,7 @@
           </span>
         </div>
         <a class="embed-footer-link" :href="simulationUrl" target="_blank" rel="noopener">
-          Powered by <strong>MiroShark</strong> ↗
+          Powered by <strong>LexShark</strong> ↗
         </a>
       </footer>
     </template>

@@ -17,7 +17,7 @@ from ..models.task import TaskManager, TaskStatus
 from ..utils.logger import get_logger
 from ..utils.validation import validate_simulation_id
 
-logger = get_logger('miroshark.api.report')
+logger = get_logger('lexshark.api.report')
 
 
 @report_bp.before_request
@@ -798,7 +798,7 @@ def search_graph_tool():
 
     Request (JSON):
         {
-            "graph_id": "miroshark_xxxx",
+            "graph_id": "lexshark_xxxx",
             "query": "search query",
             "limit": 10
         }
@@ -851,7 +851,7 @@ def get_graph_statistics_tool():
 
     Request (JSON):
         {
-            "graph_id": "miroshark_xxxx"
+            "graph_id": "lexshark_xxxx"
         }
     """
     try:

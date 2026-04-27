@@ -5,7 +5,7 @@ Pick one of the paths below.
 | Path | GPU? | Best for |
 |---|---|---|
 | [Railway / Render](#one-click-cloud) | No | Fastest path to a live deployment |
-| [`./miroshark` (OpenRouter)](#quick-start-miroshark-launcher) | Optional | Local dev, lowest friction |
+| [`./lexshark` (OpenRouter)](#quick-start-lexshark-launcher) | Optional | Local dev, lowest friction |
 | [Cloud API — OpenRouter](#option-a1-openrouter) | No | One key covers every slot + embeddings |
 | [Cloud API — OpenAI](#option-a2-openai) | No | You already have an OpenAI key |
 | [Cloud API — Anthropic](#option-a3-anthropic) | No | You already have an Anthropic key |
@@ -18,19 +18,19 @@ Pick one of the paths below.
 - An OpenAI-compatible API key (OpenRouter, OpenAI, Anthropic…), Ollama for local inference, **or** Claude Code CLI
 - Python 3.11+, Node.js 18+, Neo4j 5.15+
 
-**Installing Neo4j** (the `./miroshark` launcher starts it for you — you only need to install the package):
+**Installing Neo4j** (the `./lexshark` launcher starts it for you — you only need to install the package):
 
 - **macOS** — `brew install neo4j`
 - **Linux** — `sudo apt install neo4j` *(or your distro's equivalent)*
 - **Windows** — install [Neo4j Desktop](https://neo4j.com/download/) (GUI — start the DB there, then run the launcher from WSL2 or Git Bash), or run the whole stack inside [WSL2](https://learn.microsoft.com/windows/wsl/install) and follow the Linux steps
 - **Zero-install** — create a free [Neo4j Aura](https://neo4j.com/cloud/aura-free/) cloud instance and set `NEO4J_URI` / `NEO4J_PASSWORD` in `.env`
 
-> The `./miroshark` launcher is a bash script — on Windows it needs WSL2 or Git Bash.
+> The `./lexshark` launcher is a bash script — on Windows it needs WSL2 or Git Bash.
 
-Set the password once on macOS/Linux native installs — MiroShark's default is `miroshark` to match `.env.example`:
+Set the password once on macOS/Linux native installs — LexShark's default is `lexshark` to match `.env.example`:
 
 ```bash
-neo4j-admin dbms set-initial-password miroshark
+neo4j-admin dbms set-initial-password lexshark
 ```
 
 ## Hardware
@@ -58,7 +58,7 @@ Deploy to the cloud in under 3 minutes — no local setup required.
 
 ### Railway (recommended — persistent storage, free trial)
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.app/new/template?template=https://github.com/aaronjmars/MiroShark)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.app/new/template?template=https://github.com/aaronjmars/LexShark)
 
 After clicking, set these environment variables in the Railway dashboard:
 
@@ -72,22 +72,22 @@ After clicking, set these environment variables in the Railway dashboard:
 
 ### Render (free tier — 750 hrs/month, spins down after 15 min idle)
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/aaronjmars/MiroShark)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/aaronjmars/LexShark)
 
 Render reads `render.yaml` automatically. Set the same env vars above when prompted.
 
-> Cloud deploys use OpenRouter for all LLM calls — Ollama is not available in this mode. Both platforms expose MiroShark on a public HTTPS URL, no port forwarding needed.
+> Cloud deploys use OpenRouter for all LLM calls — Ollama is not available in this mode. Both platforms expose LexShark on a public HTTPS URL, no port forwarding needed.
 
 ---
 
-## Quick start: `./miroshark` launcher
+## Quick start: `./lexshark` launcher
 
 **The recommended path** — one [OpenRouter](https://openrouter.ai/) key and the launcher.
 
 **Prereqs** — Python 3.11+, Node 18+, Neo4j (`brew install neo4j` / `sudo apt install neo4j`), and an OpenRouter key.
 
 ```bash
-git clone https://github.com/aaronjmars/MiroShark.git && cd MiroShark
+git clone https://github.com/aaronjmars/LexShark.git && cd LexShark
 cp .env.example .env
 ```
 
@@ -123,7 +123,7 @@ EMBEDDING_DIMENSIONS=768
 Then launch:
 
 ```bash
-./miroshark
+./lexshark
 ```
 
 What the launcher does:
@@ -249,7 +249,7 @@ EMBEDDING_DIMENSIONS=768
 Once `.env` is set, launch:
 
 ```bash
-./miroshark
+./lexshark
 # or, manual:  npm run setup:all && npm run dev
 ```
 
@@ -260,13 +260,13 @@ Open `http://localhost:3000`. Backend API at `http://localhost:5001`.
 ## Option B: Docker — local Ollama
 
 ```bash
-git clone https://github.com/aaronjmars/MiroShark.git
-cd MiroShark
+git clone https://github.com/aaronjmars/LexShark.git
+cd LexShark
 docker compose up -d
 
 # Pull models into Ollama
-docker exec miroshark-ollama ollama pull qwen2.5:32b
-docker exec miroshark-ollama ollama pull nomic-embed-text
+docker exec lexshark-ollama ollama pull qwen2.5:32b
+docker exec lexshark-ollama ollama pull nomic-embed-text
 ```
 
 Open `http://localhost:3000`.
@@ -290,7 +290,7 @@ npm run setup:all
 npm run dev
 ```
 
-See [Models](MODELS.md) for the Ollama context-window override (important — defaults to 4096 tokens but MiroShark needs 10–30k).
+See [Models](MODELS.md) for the Ollama context-window override (important — defaults to 4096 tokens but LexShark needs 10–30k).
 
 ---
 
@@ -328,7 +328,7 @@ npm run setup:all && npm run dev
 
 ### What Claude Code covers
 
-When `LLM_PROVIDER=claude-code`, MiroShark services route through Claude Code. The only exception is the CAMEL-AI simulation engine itself, which manages its own LLM connections internally.
+When `LLM_PROVIDER=claude-code`, LexShark services route through Claude Code. The only exception is the CAMEL-AI simulation engine itself, which manages its own LLM connections internally.
 
 | Component | Claude Code | Needs separate LLM |
 |---|---|---|

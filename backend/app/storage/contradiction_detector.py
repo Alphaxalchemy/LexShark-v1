@@ -20,7 +20,7 @@ from neo4j import Session as Neo4jSession
 from ..config import Config
 from ..utils.llm_client import LLMClient, create_ner_llm_client
 
-logger = logging.getLogger('miroshark.contradiction_detector')
+logger = logging.getLogger('lexshark.contradiction_detector')
 
 
 _ADJUDICATION_PROMPT = """You are checking whether new facts supersede old ones in a knowledge graph.

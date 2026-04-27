@@ -1,7 +1,7 @@
 import service from './index'
 
 /**
- * Get the MiroShark MCP server status, tool catalog, and per-client config
+ * Get the LexShark MCP server status, tool catalog, and per-client config
  * snippets. Used by the Settings → AI Integration panel to give users a
  * copy-paste path into Claude Desktop, Cursor, Windsurf, and Continue.
  *

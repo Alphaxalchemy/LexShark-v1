@@ -13,7 +13,7 @@ LLM_MODEL_NAME=qwen/qwen3.5-flash-02-23
 # Neo4j
 NEO4J_URI=bolt://localhost:7687
 NEO4J_USER=neo4j
-NEO4J_PASSWORD=miroshark
+NEO4J_PASSWORD=lexshark
 
 # Embeddings
 EMBEDDING_PROVIDER=openai                     # or "ollama"
@@ -24,7 +24,7 @@ EMBEDDING_DIMENSIONS=768
 
 ## Model slots
 
-MiroShark routes different workflows to different models. Four independent slots:
+LexShark routes different workflows to different models. Four independent slots:
 
 | Slot | Env var | What it does | Volume |
 |---|---|---|---|
@@ -68,7 +68,7 @@ LLM_DISABLE_REASONING=true
 # ─── Neo4j ───
 NEO4J_URI=bolt://localhost:7687
 NEO4J_USER=neo4j
-NEO4J_PASSWORD=miroshark
+NEO4J_PASSWORD=lexshark
 
 # ─── Embeddings ───
 EMBEDDING_PROVIDER=ollama          # "ollama" or "openai"
@@ -144,8 +144,8 @@ OPENAI_API_BASE_URL=http://localhost:11434/v1
 # ─── Observability ───
 # Full prompt/response logging for debugging.
 # (large JSONL files — disable in production)
-# MIROSHARK_LOG_PROMPTS=true
-# MIROSHARK_LOG_LEVEL=info          # debug|info|warn
+# LEXSHARK_LOG_PROMPTS=true
+# LEXSHARK_LOG_LEVEL=info          # debug|info|warn
 ```
 
 ## Feature flags summary

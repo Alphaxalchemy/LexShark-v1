@@ -27,7 +27,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-logger = logging.getLogger('miroshark.reasoning_trace')
+logger = logging.getLogger('lexshark.reasoning_trace')
 
 
 @dataclass

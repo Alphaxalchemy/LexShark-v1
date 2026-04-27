@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from ..utils.logger import get_logger
 from ..storage import GraphStorage
 
-logger = get_logger('miroshark.entity_reader')
+logger = get_logger('lexshark.entity_reader')
 
 
 @dataclass

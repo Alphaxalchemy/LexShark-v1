@@ -167,7 +167,7 @@ from agent_guidelines import inject_posting_rules_into_graph
 
 # Per-round hard timeout (seconds). Bounded so a hung LLM call can't freeze
 # the whole run forever. Override via env for slow backends.
-_ROUND_TIMEOUT_SECONDS = int(os.environ.get('MIROSHARK_ROUND_TIMEOUT', '600'))
+_ROUND_TIMEOUT_SECONDS = int(os.environ.get('LEXSHARK_ROUND_TIMEOUT', '600'))
 
 
 async def _safe_env_step(env, actions, round_num: int, log_info) -> bool:
@@ -1106,10 +1106,10 @@ def create_model(config: Dict[str, Any], use_boost: bool = False):
         model_platform=ModelPlatformType.OPENAI,
         model_type=llm_model,
         default_headers={
-            'HTTP-Referer': 'https://github.com/aaronjmars/MiroShark',
-            'X-OpenRouter-Title': 'MiroShark - Universal Swarm Intelligence Engine',
+            'HTTP-Referer': 'https://github.com/aaronjmars/LexShark',
+            'X-OpenRouter-Title': 'LexShark - Universal Swarm Intelligence Engine',
             'X-OpenRouter-Categories': 'roleplay,personal-agent',
-            'User-Agent': f'MiroShark/1.0 (Wonderwall-Simulation; model={llm_model})',
+            'User-Agent': f'LexShark/1.0 (Wonderwall-Simulation; model={llm_model})',
         },
     )
 

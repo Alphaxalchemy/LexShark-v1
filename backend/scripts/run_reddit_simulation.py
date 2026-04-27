@@ -480,10 +480,10 @@ class RedditSimulationRunner:
             model_platform=ModelPlatformType.OPENAI,
             model_type=llm_model,
             default_headers={
-                'HTTP-Referer': 'https://github.com/aaronjmars/MiroShark',
-                'X-OpenRouter-Title': 'MiroShark - Universal Swarm Intelligence Engine',
+                'HTTP-Referer': 'https://github.com/aaronjmars/LexShark',
+                'X-OpenRouter-Title': 'LexShark - Universal Swarm Intelligence Engine',
                 'X-OpenRouter-Categories': 'roleplay,personal-agent',
-                'User-Agent': f'MiroShark/1.0 (Wonderwall-Simulation; model={llm_model})',
+                'User-Agent': f'LexShark/1.0 (Wonderwall-Simulation; model={llm_model})',
             },
         )
 

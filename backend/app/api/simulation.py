@@ -23,7 +23,7 @@ from ..services.simulation_runner import SimulationRunner, RunnerStatus
 from ..utils.logger import get_logger
 from ..models.project import ProjectManager
 
-logger = get_logger('miroshark.api.simulation')
+logger = get_logger('lexshark.api.simulation')
 
 
 @simulation_bp.before_request
@@ -891,7 +891,7 @@ def _trending_fetch_one(feed_url: str) -> "list[dict]":
         req = Request(
             feed_url,
             headers={
-                'User-Agent': 'MiroShark/1.0 (+https://github.com/aaronjmars/MiroShark)',
+                'User-Agent': 'LexShark/1.0 (+https://github.com/aaronjmars/LexShark)',
                 'Accept': 'application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.8',
             },
         )
@@ -1233,7 +1233,7 @@ def create_simulation():
     Request (JSON):
         {
             "project_id": "proj_xxxx",      // Required
-            "graph_id": "miroshark_xxxx",    // Optional, fetched from project if not provided
+            "graph_id": "lexshark_xxxx",    // Optional, fetched from project if not provided
             "enable_twitter": true,          // Optional, default true
             "enable_reddit": true,           // Optional, default true
             "enable_polymarket": false       // Optional, default false
@@ -1245,7 +1245,7 @@ def create_simulation():
             "data": {
                 "simulation_id": "sim_xxxx",
                 "project_id": "proj_xxxx",
-                "graph_id": "miroshark_xxxx",
+                "graph_id": "lexshark_xxxx",
                 "status": "created",
                 "enable_twitter": true,
                 "enable_reddit": true,
@@ -2726,7 +2726,7 @@ def generate_profiles():
 
     Request (JSON):
         {
-            "graph_id": "miroshark_xxxx",     // Required
+            "graph_id": "lexshark_xxxx",     // Required
             "entity_types": ["Student"],      // Optional
             "use_llm": true,                  // Optional
             "platform": "reddit"              // Optional
@@ -4598,7 +4598,7 @@ def get_share_card(simulation_id: str):
         response.headers["Cache-Control"] = "public, max-age=3600"
         # Suggest a friendly filename when downloaded directly.
         response.headers["Content-Disposition"] = (
-            f'inline; filename="miroshark-{simulation_id[:12]}.png"'
+            f'inline; filename="lexshark-{simulation_id[:12]}.png"'
         )
         return response
 
@@ -5499,7 +5499,7 @@ def export_simulation_data(simulation_id: str):
 
         # --- Build response ---
         timestamp = datetime.utcnow().strftime('%Y%m%d_%H%M%S')
-        filename_base = f"miroshark_export_{simulation_id[:12]}_{timestamp}"
+        filename_base = f"lexshark_export_{simulation_id[:12]}_{timestamp}"
 
         if export_format == 'json':
             buf = io.BytesIO()
@@ -6636,7 +6636,7 @@ def test_push_notification():
         from ..services.push_notification_service import send_push_notification
         send_push_notification(
             simulation_id=simulation_id,
-            title="MiroShark — test notification",
+            title="LexShark — test notification",
             body="Push notifications are working. You'll be notified when your simulation completes.",
             url=f'/simulation/{simulation_id}/start',
         )

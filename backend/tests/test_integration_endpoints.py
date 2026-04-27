@@ -2,12 +2,12 @@
 
 Requires::
 
-    export MIROSHARK_API_URL=http://localhost:5001
+    export LEXSHARK_API_URL=http://localhost:5001
     pytest -m integration backend/tests/test_integration_endpoints.py
 
 For endpoints that need a pre-existing simulation::
 
-    export MIROSHARK_TEST_SIM_ID=sim_xxx
+    export LEXSHARK_TEST_SIM_ID=sim_xxx
 
 Tests are designed to be cheap (no long-running simulations); they validate
 API contracts rather than full pipelines. For full-pipeline smoke tests see

@@ -2,14 +2,14 @@
 set -euo pipefail
 
 # ──────────────────────────────────────────────────────────
-# MiroShark Launcher
+# LexShark Launcher
 # ──────────────────────────────────────────────────────────
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 BACKEND_PORT=5001
 FRONTEND_PORT=3000
 NEO4J_BOLT_PORT=7687
-PIDFILE="$SCRIPT_DIR/.miroshark.pids"
+PIDFILE="$SCRIPT_DIR/.lexshark.pids"
 
 BACKEND_PID=""
 FRONTEND_PID=""
@@ -292,7 +292,7 @@ kill_stale() {
 cleanup() {
     trap '' SIGINT SIGTERM  # Prevent recursive signals
     echo ""
-    info "Shutting down MiroShark..."
+    info "Shutting down LexShark..."
 
     for pid in "$BACKEND_PID" "$FRONTEND_PID"; do
         if [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then
@@ -323,7 +323,7 @@ cmd_start() {
 
     check_deps || {
         echo ""
-        error "Install missing dependencies above, then re-run ./miroshark"
+        error "Install missing dependencies above, then re-run ./lexshark"
         exit 1
     }
 
@@ -367,7 +367,7 @@ cmd_start() {
 }
 
 cmd_stop() {
-    header "Stopping MiroShark"
+    header "Stopping LexShark"
 
     local stopped=0
 
@@ -396,13 +396,13 @@ cmd_stop() {
     if [[ $stopped -eq 0 ]]; then
         info "Nothing running"
     else
-        success "MiroShark stopped"
+        success "LexShark stopped"
     fi
 }
 
 cmd_status() {
     printf "\n"
-    printf "${BOLD}${CYAN}  MiroShark Status${RESET}\n\n"
+    printf "${BOLD}${CYAN}  LexShark Status${RESET}\n\n"
 
     # Backend
     if check_port "$BACKEND_PORT"; then
@@ -464,11 +464,11 @@ cmd_status() {
 
 cmd_setup() {
     printf "\n"
-    printf "${BOLD}${CYAN}  MiroShark Setup${RESET}\n"
+    printf "${BOLD}${CYAN}  LexShark Setup${RESET}\n"
 
     check_deps || {
         echo ""
-        error "Install missing dependencies above, then re-run ./miroshark setup"
+        error "Install missing dependencies above, then re-run ./lexshark setup"
         exit 1
     }
 
@@ -478,16 +478,16 @@ cmd_setup() {
     install_deps --force
 
     echo ""
-    success "Setup complete. Run ${BOLD}./miroshark${RESET}${GREEN} to start.${RESET}"
+    success "Setup complete. Run ${BOLD}./lexshark${RESET}${GREEN} to start.${RESET}"
     echo ""
 }
 
 cmd_help() {
     printf "\n"
-    printf "${BOLD}Usage:${RESET} ./miroshark [command]\n\n"
+    printf "${BOLD}Usage:${RESET} ./lexshark [command]\n\n"
     printf "${BOLD}Commands:${RESET}\n"
-    printf "  ${GREEN}start${RESET}    Start MiroShark (default)\n"
-    printf "  ${GREEN}stop${RESET}     Stop all MiroShark processes\n"
+    printf "  ${GREEN}start${RESET}    Start LexShark (default)\n"
+    printf "  ${GREEN}stop${RESET}     Stop all LexShark processes\n"
     printf "  ${GREEN}status${RESET}   Show service status\n"
     printf "  ${GREEN}setup${RESET}    Force reinstall all dependencies\n"
     printf "  ${GREEN}help${RESET}     Show this help message\n"

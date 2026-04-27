@@ -1,5 +1,5 @@
 """
-MiroShark Backend - Flask application factory
+LexShark Backend - Flask application factory
 """
 
 import os
@@ -28,7 +28,7 @@ def create_app(config_class=Config):
         app.json.ensure_ascii = False
     
     # Set up logging
-    logger = setup_logger('miroshark')
+    logger = setup_logger('lexshark')
     
     # Only print startup info in the reloader subprocess (avoid printing twice in debug mode)
     is_reloader_process = os.environ.get('WERKZEUG_RUN_MAIN') == 'true'
@@ -37,7 +37,7 @@ def create_app(config_class=Config):
     
     if should_log_startup:
         logger.info("=" * 50)
-        logger.info("MiroShark Backend starting...")
+        logger.info("LexShark Backend starting...")
         logger.info("=" * 50)
     
     # Enable CORS
@@ -67,14 +67,14 @@ def create_app(config_class=Config):
     # Request logging middleware
     @app.before_request
     def log_request():
-        logger = get_logger('miroshark.request')
+        logger = get_logger('lexshark.request')
         logger.debug(f"Request: {request.method} {request.path}")
         if request.content_type and 'json' in request.content_type:
             logger.debug(f"Request body: {request.get_json(silent=True)}")
     
     @app.after_request
     def log_response(response):
-        logger = get_logger('miroshark.request')
+        logger = get_logger('lexshark.request')
         logger.debug(f"Response: {response.status_code}")
         return response
     
@@ -98,10 +98,10 @@ def create_app(config_class=Config):
     # Health check
     @app.route('/health')
     def health():
-        return {'status': 'ok', 'service': 'MiroShark Backend'}
+        return {'status': 'ok', 'service': 'LexShark Backend'}
     
     if should_log_startup:
-        logger.info("MiroShark Backend startup complete")
+        logger.info("LexShark Backend startup complete")
     
     return app
 

@@ -133,16 +133,16 @@ def test_each_client_snippet_is_present_and_serializable(client_key):
     assert json.loads(serialized) == entry["config"]
 
 
-def test_mcpServers_snippets_reference_miroshark_entry():
+def test_mcpServers_snippets_reference_lexshark_entry():
     """All four mcpServers-shaped snippets must register under the key
-    'miroshark' so the docs/UI guidance stays consistent."""
+    'lexshark' so the docs/UI guidance stays consistent."""
     from app.api.mcp import build_status_payload
 
     clients = build_status_payload()["clients"]
     for key in ("claude_desktop", "cursor", "windsurf", "fallback_direct"):
         cfg = clients[key]["config"]
         assert "mcpServers" in cfg, f"{key} snippet missing mcpServers wrapper"
-        assert "miroshark" in cfg["mcpServers"], f"{key} snippet missing 'miroshark' entry"
+        assert "lexshark" in cfg["mcpServers"], f"{key} snippet missing 'lexshark' entry"
 
 
 def test_continue_snippet_uses_modelContextProtocolServers():
@@ -164,7 +164,7 @@ def test_fallback_direct_snippet_uses_python_interpreter_directly():
     from app.api.mcp import build_status_payload
 
     payload = build_status_payload()
-    fallback = payload["clients"]["fallback_direct"]["config"]["mcpServers"]["miroshark"]
+    fallback = payload["clients"]["fallback_direct"]["config"]["mcpServers"]["lexshark"]
     assert fallback["command"] == payload["paths"]["python_executable"]
     assert fallback["args"] == [payload["paths"]["mcp_script"]]
 

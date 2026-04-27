@@ -1,6 +1,6 @@
 # Observability & Debugging
 
-MiroShark includes a built-in observability system with real-time visibility into every LLM call, agent decision, graph build step, and simulation round.
+LexShark includes a built-in observability system with real-time visibility into every LLM call, agent decision, graph build step, and simulation round.
 
 ## Debug panel
 
@@ -9,7 +9,7 @@ Press **Ctrl+Shift+D** anywhere in the UI to open the debug panel. Four tabs:
 | Tab | What it shows |
 |---|---|
 | **Live Feed** | Real-time SSE event stream — every LLM call, agent action, round boundary, graph build step, and error. Color-coded, filterable by platform/agent/text, expandable for full detail. |
-| **LLM Calls** | Table of all LLM calls with caller, model, input/output tokens, latency. Click to expand full prompt and response (when `MIROSHARK_LOG_PROMPTS=true`). Aggregate stats at top. |
+| **LLM Calls** | Table of all LLM calls with caller, model, input/output tokens, latency. Click to expand full prompt and response (when `LEXSHARK_LOG_PROMPTS=true`). Aggregate stats at top. |
 | **Agent Trace** | Per-agent decision timeline — what the agent observed, what the LLM responded, what action was parsed, success/failure. |
 | **Errors** | Filtered error view with stack traces. |
 
@@ -50,8 +50,8 @@ GET /api/observability/llm-calls?simulation_id=sim_xxx&caller=ner_extractor
 
 ```bash
 # .env
-MIROSHARK_LOG_PROMPTS=true    # Log full LLM prompts/responses (large files, debug only)
-MIROSHARK_LOG_LEVEL=info      # debug|info|warn — controls event verbosity
+LEXSHARK_LOG_PROMPTS=true    # Log full LLM prompts/responses (large files, debug only)
+LEXSHARK_LOG_LEVEL=info      # debug|info|warn — controls event verbosity
 ```
 
-By default, only response previews (200 chars) are logged. Set `MIROSHARK_LOG_PROMPTS=true` to capture full prompts and responses for deep debugging.
+By default, only response previews (200 chars) are logged. Set `LEXSHARK_LOG_PROMPTS=true` to capture full prompts and responses for deep debugging.

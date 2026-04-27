@@ -20,7 +20,7 @@ from ..config import Config
 from ..utils.llm_client import LLMClient, create_ner_llm_client
 from .embedding_service import EmbeddingService
 
-logger = logging.getLogger('miroshark.community_builder')
+logger = logging.getLogger('lexshark.community_builder')
 
 
 _SUMMARY_PROMPT = """You are labeling communities of related entities in a knowledge graph.

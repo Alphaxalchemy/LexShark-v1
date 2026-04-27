@@ -1,6 +1,6 @@
-"""MiroShark CLI — thin HTTP client for a running MiroShark backend.
+"""LexShark CLI — thin HTTP client for a running LexShark backend.
 
-Run the server first (`./miroshark` from the repo root), then drive it with::
+Run the server first (`./lexshark` from the repo root), then drive it with::
 
     python -m cli ask "Will the EU AI Act survive trilogue?"
     python -m cli list
@@ -8,7 +8,7 @@ Run the server first (`./miroshark` from the repo root), then drive it with::
     python -m cli report sim_abc123
     python -m cli publish sim_abc123 --public
 
-The CLI hits ``MIROSHARK_API_URL`` (default ``http://localhost:5001``) — no
+The CLI hits ``LEXSHARK_API_URL`` (default ``http://localhost:5001``) — no
 local Neo4j/LLM setup required beyond what the backend already has.
 
 Deliberately dependency-light: uses only ``argparse`` + ``urllib`` so it can
@@ -31,7 +31,7 @@ DEFAULT_BASE_URL = "http://localhost:5001"
 
 
 def _base_url() -> str:
-    return (os.environ.get("MIROSHARK_API_URL") or DEFAULT_BASE_URL).rstrip("/")
+    return (os.environ.get("LEXSHARK_API_URL") or DEFAULT_BASE_URL).rstrip("/")
 
 
 def _api(
@@ -226,9 +226,9 @@ def cmd_trending(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="miroshark",
-        description="Thin CLI for a running MiroShark backend. "
-                    "Set MIROSHARK_API_URL to override the default http://localhost:5001.",
+        prog="lexshark",
+        description="Thin CLI for a running LexShark backend. "
+                    "Set LEXSHARK_API_URL to override the default http://localhost:5001.",
     )
     p.add_argument("--json", action="store_true", help="Print raw JSON (for scripting).")
     sub = p.add_subparsers(dest="cmd", required=True)

@@ -41,7 +41,7 @@ from typing import Dict, List, Optional
 
 from ..utils.logger import get_logger
 
-logger = get_logger("miroshark.agent_mcp")
+logger = get_logger("lexshark.agent_mcp")
 
 
 @dataclass

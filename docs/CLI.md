@@ -1,19 +1,19 @@
 # CLI
 
-A dependency-light HTTP client for a running MiroShark backend.
+A dependency-light HTTP client for a running LexShark backend.
 
 ## Install
 
 ```bash
 # From a checkout with the backend installed:
 pip install -e backend/
-miroshark-cli ask "Will the EU AI Act survive trilogue?"
+lexshark-cli ask "Will the EU AI Act survive trilogue?"
 
 # Or run directly — no install, no third-party deps:
 python backend/cli.py --help
 ```
 
-Set `MIROSHARK_API_URL` to point at a remote deployment.
+Set `LEXSHARK_API_URL` to point at a remote deployment.
 
 ## Commands
 

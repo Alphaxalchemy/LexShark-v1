@@ -1,10 +1,10 @@
 openapi: 3.1.0
 info:
-  title: MiroShark HTTP API
+  title: LexShark HTTP API
   version: "1.0.0"
   summary: Universal Swarm Intelligence Engine — REST surface for simulations, graphs, reports, sharing, and observability.
   description: |
-    The MiroShark backend is a Flask service that orchestrates large agent
+    The LexShark backend is a Flask service that orchestrates large agent
     populations through Wonderwall, builds bi-temporal knowledge graphs in
     Neo4j, and generates reports, share cards, and embeds for every run.
 
@@ -28,15 +28,15 @@ info:
     trending, ask) enforce sliding-window rate limits on the calling IP.
 
   contact:
-    name: MiroShark on GitHub
-    url: https://github.com/aaronjmars/MiroShark
+    name: LexShark on GitHub
+    url: https://github.com/aaronjmars/LexShark
   license:
     name: AGPL-3.0
-    url: https://github.com/aaronjmars/MiroShark/blob/main/LICENSE
+    url: https://github.com/aaronjmars/LexShark/blob/main/LICENSE
 
 servers:
   - url: http://localhost:5001
-    description: Local dev — `./miroshark` launcher default
+    description: Local dev — `./lexshark` launcher default
   - url: "{scheme}://{host}"
     description: Custom deployment
     variables:
@@ -44,7 +44,7 @@ servers:
         default: https
         enum: [http, https]
       host:
-        default: miroshark.example.com
+        default: lexshark.example.com
 
 tags:
   - name: Setup & Discovery
@@ -1659,7 +1659,7 @@ paths:
                 type: object
                 properties:
                   status: { type: string, example: ok }
-                  service: { type: string, example: MiroShark Backend }
+                  service: { type: string, example: LexShark Backend }
 
 components:
 

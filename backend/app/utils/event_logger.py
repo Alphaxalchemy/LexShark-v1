@@ -1,5 +1,5 @@
 """
-Unified event logger for MiroShark observability.
+Unified event logger for LexShark observability.
 
 Writes structured JSONL events to:
   - backend/logs/events.jsonl  (global, Flask-process events)
@@ -9,8 +9,8 @@ Non-blocking: emit() enqueues to a background writer thread.
 SSE support: subscribers get notified of new events via threading.Event.
 
 Env vars:
-  MIROSHARK_LOG_PROMPTS  — log full LLM prompts/responses (default: false)
-  MIROSHARK_LOG_LEVEL    — debug|info|warn (default: info)
+  LEXSHARK_LOG_PROMPTS  — log full LLM prompts/responses (default: false)
+  LEXSHARK_LOG_LEVEL    — debug|info|warn (default: info)
 """
 
 import json
@@ -27,8 +27,8 @@ from .trace_context import TraceContext
 # ---------------------------------------------------------------------------
 # Config
 # ---------------------------------------------------------------------------
-LOG_PROMPTS = os.environ.get('MIROSHARK_LOG_PROMPTS', 'false').lower() == 'true'
-LOG_LEVEL = os.environ.get('MIROSHARK_LOG_LEVEL', 'info').lower()
+LOG_PROMPTS = os.environ.get('LEXSHARK_LOG_PROMPTS', 'false').lower() == 'true'
+LOG_LEVEL = os.environ.get('LEXSHARK_LOG_LEVEL', 'info').lower()
 
 _LEVEL_RANK = {'debug': 0, 'info': 1, 'warn': 2}
 

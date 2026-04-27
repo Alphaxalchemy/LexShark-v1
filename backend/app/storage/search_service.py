@@ -19,7 +19,7 @@ from ..config import Config
 from .embedding_service import EmbeddingService
 from .reranker_service import RerankerService
 
-logger = logging.getLogger('miroshark.search')
+logger = logging.getLogger('lexshark.search')
 
 # Bi-temporal filter fragment, parameterised so we can inject it into every edge query.
 # $as_of is an ISO-8601 string or null; $include_invalidated is a boolean.

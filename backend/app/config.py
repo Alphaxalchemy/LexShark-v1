@@ -7,7 +7,7 @@ import os
 from dotenv import load_dotenv
 
 # Load the .env file from the project root directory
-# Path: MiroShark/.env (relative to backend/app/config.py)
+# Path: LexShark/.env (relative to backend/app/config.py)
 project_root_env = os.path.join(os.path.dirname(__file__), '../../.env')
 
 if os.path.exists(project_root_env):
@@ -21,7 +21,7 @@ class Config:
     """Flask configuration class"""
 
     # Flask configuration
-    SECRET_KEY = os.environ.get('SECRET_KEY', 'miroshark-secret-key')
+    SECRET_KEY = os.environ.get('SECRET_KEY', 'lexshark-secret-key')
     DEBUG = os.environ.get('FLASK_DEBUG', 'True').lower() == 'true'
     
     # JSON configuration - disable ASCII escaping, display non-ASCII characters directly (instead of \uXXXX format)
@@ -50,7 +50,7 @@ class Config:
     # Neo4j configuration
     NEO4J_URI = os.environ.get('NEO4J_URI', 'bolt://localhost:7687')
     NEO4J_USER = os.environ.get('NEO4J_USER', 'neo4j')
-    NEO4J_PASSWORD = os.environ.get('NEO4J_PASSWORD', 'miroshark')
+    NEO4J_PASSWORD = os.environ.get('NEO4J_PASSWORD', 'lexshark')
 
     # Embedding configuration
     # EMBEDDING_PROVIDER: "ollama" (default) uses /api/embed, "openai" uses /v1/embeddings
@@ -158,8 +158,8 @@ class Config:
     NER_API_KEY = os.environ.get('NER_API_KEY', '')
 
     # Observability configuration
-    MIROSHARK_LOG_PROMPTS = os.environ.get('MIROSHARK_LOG_PROMPTS', 'false').lower() == 'true'
-    MIROSHARK_LOG_LEVEL = os.environ.get('MIROSHARK_LOG_LEVEL', 'info')  # debug|info|warn
+    LEXSHARK_LOG_PROMPTS = os.environ.get('LEXSHARK_LOG_PROMPTS', 'false').lower() == 'true'
+    LEXSHARK_LOG_LEVEL = os.environ.get('LEXSHARK_LOG_LEVEL', 'info')  # debug|info|warn
 
     # Anthropic prompt caching — when true and the active model is a Claude
     # variant, LLMClient attaches cache_control:{"type":"ephemeral"} to the
@@ -173,7 +173,7 @@ class Config:
     # Passes `reasoning: {enabled: false}` in extra_body — huge latency win
     # (~3x on Qwen3-Flash, ~3x on Grok-4.1-Fast) and zero-op on models that
     # ignore the flag. Set false if a slot benefits from CoT (rare for
-    # MiroShark's short, structured prompts).
+    # LexShark's short, structured prompts).
     LLM_DISABLE_REASONING = os.environ.get('LLM_DISABLE_REASONING', 'true').lower() == 'true'
 
     # Report Agent configuration
@@ -182,7 +182,7 @@ class Config:
     REPORT_AGENT_TEMPERATURE = float(os.environ.get('REPORT_AGENT_TEMPERATURE', '0.5'))
 
     # Outbound webhook fired when a simulation reaches a terminal state.
-    # When set, MiroShark POSTs a JSON summary (scenario, final consensus,
+    # When set, LexShark POSTs a JSON summary (scenario, final consensus,
     # quality, share URL, …) to this URL the moment the run completes or
     # fails. Slot for Zapier / Make / n8n / IFTTT / Slack Incoming Webhooks
     # / Discord channel webhooks / custom listeners — no bot, no OAuth.
@@ -190,7 +190,7 @@ class Config:
     # Settings modal — see app/services/webhook_service.py.
     WEBHOOK_URL = os.environ.get('WEBHOOK_URL', '')
 
-    # Public base URL of this deployment (e.g. ``https://miroshark.app``).
+    # Public base URL of this deployment (e.g. ``https://lexshark.app``).
     # When set, the outbound webhook payload includes absolute
     # ``share_url`` + ``share_card_url`` fields so Slack / Discord
     # consumers get rich unfurling out of the box. Without it, only the

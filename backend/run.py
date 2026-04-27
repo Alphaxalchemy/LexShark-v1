@@ -1,5 +1,5 @@
 """
-MiroShark Backend entry point
+LexShark Backend entry point
 """
 
 import os

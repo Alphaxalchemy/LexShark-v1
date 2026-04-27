@@ -2,13 +2,13 @@
   <div class="explore-container">
     <!-- Top Navigation Bar (mirrors Home.vue nav for visual consistency) -->
     <nav class="navbar">
-      <router-link to="/" class="nav-brand" title="Back to home">MIROSHARK</router-link>
+      <router-link to="/" class="nav-brand" title="Back to home">LEXSHARK</router-link>
       <div class="nav-links">
         <router-link to="/" class="nav-link" title="Back to home">
           <span class="arrow">←</span> Home
         </router-link>
         <a
-          href="https://github.com/aaronjmars/MiroShark"
+          href="https://github.com/aaronjmars/LexShark"
           target="_blank"
           rel="noopener"
           class="github-link"
@@ -28,7 +28,7 @@
         </div>
         <h1 class="page-title">Simulations the community ran.</h1>
         <p class="page-subtitle">
-          Every card is a real MiroShark run someone published. Open one to see
+          Every card is a real LexShark run someone published. Open one to see
           the full belief drift, agent network, and prediction outcome — or fork
           it in one click and run your own variant with the same agent population.
         </p>

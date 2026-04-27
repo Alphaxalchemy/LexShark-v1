@@ -1,16 +1,16 @@
 """
-MiroShark MCP server — expose knowledge-graph queries to Claude Desktop.
+LexShark MCP server — expose knowledge-graph queries to Claude Desktop.
 
 Runs over stdio. Configure in Claude Desktop's settings (mcpServers section):
 
   {
     "mcpServers": {
-      "miroshark": {
+      "lexshark": {
         "command": "uv",
         "args": [
           "run",
           "--directory",
-          "/absolute/path/to/MiroShark/backend",
+          "/absolute/path/to/LexShark/backend",
           "python",
           "mcp_server.py"
         ]
@@ -19,7 +19,7 @@ Runs over stdio. Configure in Claude Desktop's settings (mcpServers section):
   }
 
 The server connects to the same Neo4j and OpenRouter credentials as the
-MiroShark backend via the shared .env file. No additional config needed.
+LexShark backend via the shared .env file. No additional config needed.
 
 Tools exposed:
   list_graphs         — survey available graphs
@@ -47,7 +47,7 @@ if str(_HERE) not in sys.path:
     sys.path.insert(0, str(_HERE))
 
 # MCP stdio protocol uses stdout for JSON-RPC — absolutely nothing else may
-# be printed there. MiroShark's app/utils/logger.py binds a StreamHandler to
+# be printed there. LexShark's app/utils/logger.py binds a StreamHandler to
 # sys.stdout per sub-logger at import time, so we temporarily alias
 # sys.stdout -> sys.stderr during imports. The handlers capture the stderr
 # reference at bind time; we restore the real stdout afterwards for the MCP
@@ -70,12 +70,12 @@ for _name in list(logging.Logger.manager.loggerDict.keys()) + [""]:
             _lg.removeHandler(_h)
 
 _stderr_handler = logging.StreamHandler(sys.stderr)
-_stderr_handler.setFormatter(logging.Formatter("[miroshark-mcp] %(levelname)s %(name)s: %(message)s"))
+_stderr_handler.setFormatter(logging.Formatter("[lexshark-mcp] %(levelname)s %(name)s: %(message)s"))
 logging.getLogger().addHandler(_stderr_handler)
-logging.getLogger().setLevel(os.environ.get("MIROSHARK_MCP_LOG_LEVEL", "INFO"))
-logger = logging.getLogger("miroshark.mcp")
+logging.getLogger().setLevel(os.environ.get("LEXSHARK_MCP_LOG_LEVEL", "INFO"))
+logger = logging.getLogger("lexshark.mcp")
 
-server = Server("miroshark")
+server = Server("lexshark")
 _storage: Neo4jStorage | None = None
 
 
@@ -96,7 +96,7 @@ _TOOLS: List[Tool] = [
     Tool(
         name="list_graphs",
         description=(
-            "List all knowledge graphs in this MiroShark instance, with entity "
+            "List all knowledge graphs in this LexShark instance, with entity "
             "and edge counts. Use this first to discover what graph_ids exist."
         ),
         inputSchema={"type": "object", "properties": {}, "required": []},
@@ -344,7 +344,7 @@ async def call_tool(name: str, arguments: Dict[str, Any]) -> List[TextContent]:
 # ---------------------------------------------------------------------------
 
 async def _main() -> None:
-    logger.info("MiroShark MCP server starting (stdio)")
+    logger.info("LexShark MCP server starting (stdio)")
     async with stdio_server() as (read, write):
         await server.run(read, write, server.create_initialization_options())
 

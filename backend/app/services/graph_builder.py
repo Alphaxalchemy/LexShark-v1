@@ -12,7 +12,7 @@ from ..storage import GraphStorage
 from ..utils.event_logger import EventLogger
 from .text_processor import TextProcessor
 
-logger = logging.getLogger('miroshark.graph_builder')
+logger = logging.getLogger('lexshark.graph_builder')
 _events = EventLogger()
 
 
@@ -43,7 +43,7 @@ class GraphBuilderService:
         self,
         text: str,
         ontology: Dict[str, Any],
-        graph_name: str = "MiroShark Graph",
+        graph_name: str = "LexShark Graph",
         chunk_size: int = 1000,
         chunk_overlap: int = 50,
         max_workers: int = 6
@@ -199,7 +199,7 @@ class GraphBuilderService:
         """Create graph"""
         return self.storage.create_graph(
             name=name,
-            description="MiroShark Social Simulation Graph"
+            description="LexShark Social Simulation Graph"
         )
 
     def set_ontology(self, graph_id: str, ontology: Dict[str, Any]):

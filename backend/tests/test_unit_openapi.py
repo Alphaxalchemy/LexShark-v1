@@ -271,9 +271,9 @@ def test_swagger_ui_html_references_spec_and_pinned_cdn():
     assert css_url in html, f"Swagger UI CSS URL {css_url!r} missing from rendered page"
     assert js_url in html, f"Swagger UI JS URL {js_url!r} missing from rendered page"
 
-    # MiroShark-branded banner — confirms we don't accidentally ship the
+    # LexShark-branded banner — confirms we don't accidentally ship the
     # default Swagger UI top bar.
-    assert "MiroShark · API Reference" in html
+    assert "LexShark · API Reference" in html
 
 
 # ──────────────────────────────────────────────────────────────────────────

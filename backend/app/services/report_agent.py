@@ -27,7 +27,7 @@ from .graph_tools import (
     GraphToolsService
 )
 
-logger = get_logger('miroshark.report_agent')
+logger = get_logger('lexshark.report_agent')
 
 
 class ReportLogger:
@@ -350,8 +350,8 @@ class ReportConsoleLogger:
         
         # Add to report_agent related loggers
         loggers_to_attach = [
-            'miroshark.report_agent',
-            'miroshark.graph_tools',
+            'lexshark.report_agent',
+            'lexshark.graph_tools',
         ]
         
         for logger_name in loggers_to_attach:
@@ -366,8 +366,8 @@ class ReportConsoleLogger:
         
         if self._file_handler:
             loggers_to_detach = [
-                'miroshark.report_agent',
-                'miroshark.graph_tools',
+                'lexshark.report_agent',
+                'lexshark.graph_tools',
             ]
             
             for logger_name in loggers_to_detach:
@@ -1474,7 +1474,7 @@ class ReportAgent:
     def _execute_equilibrium_analysis(self, topic: Optional[str] = None) -> str:
         """Synthesize a 2-player stance game from trajectory.json and solve via nashpy.
 
-        This is a qualitative bridge between MiroShark's belief state and
+        This is a qualitative bridge between LexShark's belief state and
         game-theoretic reasoning. We split agents into two coalitions along
         their final stance on ``topic`` (or the most-contested topic), build a
         2x2 payoff matrix parameterized by coalition size and mean stance, and

@@ -92,10 +92,10 @@ class LLMClient:
             base_url=self.base_url,
             timeout=timeout,
             default_headers={
-                'HTTP-Referer': 'https://github.com/aaronjmars/MiroShark',
-                'X-OpenRouter-Title': 'MiroShark - Universal Swarm Intelligence Engine',
+                'HTTP-Referer': 'https://github.com/aaronjmars/LexShark',
+                'X-OpenRouter-Title': 'LexShark - Universal Swarm Intelligence Engine',
                 'X-OpenRouter-Categories': 'roleplay,personal-agent',
-                'User-Agent': f'MiroShark/1.0 (LLMClient; model={self.model})',
+                'User-Agent': f'LexShark/1.0 (LLMClient; model={self.model})',
             },
         )
 

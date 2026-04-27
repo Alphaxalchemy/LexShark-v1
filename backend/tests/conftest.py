@@ -1,11 +1,11 @@
-"""Shared pytest fixtures + markers for MiroShark.
+"""Shared pytest fixtures + markers for LexShark.
 
 Layout::
 
     backend/tests/
         conftest.py              ← this file: fixtures + skip logic
         test_unit_*.py           ← fast offline tests (run on every commit)
-        test_integration_*.py    ← hit a live backend at $MIROSHARK_API_URL
+        test_integration_*.py    ← hit a live backend at $LEXSHARK_API_URL
                                    (opt in with `pytest -m integration`)
 
 Existing hand-run scripts in ``backend/scripts/test_*.py`` stay as-is so
@@ -37,7 +37,7 @@ def pytest_configure(config):
     """Register custom markers so ``-m integration`` doesn't emit warnings."""
     config.addinivalue_line(
         "markers",
-        "integration: requires a live MiroShark backend at MIROSHARK_API_URL "
+        "integration: requires a live LexShark backend at LEXSHARK_API_URL "
         "(default http://localhost:5001). Opt in with `pytest -m integration`.",
     )
     config.addinivalue_line(
@@ -71,8 +71,8 @@ def pytest_collection_modifyitems(config, items):
 
 @pytest.fixture(scope="session")
 def api_base_url() -> str:
-    """Base URL for the running MiroShark backend under test."""
-    return os.environ.get("MIROSHARK_API_URL", "http://localhost:5001").rstrip("/")
+    """Base URL for the running LexShark backend under test."""
+    return os.environ.get("LEXSHARK_API_URL", "http://localhost:5001").rstrip("/")
 
 
 @pytest.fixture(scope="session")
@@ -96,13 +96,13 @@ def live_backend(api_base_url: str) -> str:
 
 @pytest.fixture(scope="session")
 def sample_simulation_id() -> Optional[str]:
-    """Opt-in: reuse an existing simulation id from $MIROSHARK_TEST_SIM_ID.
+    """Opt-in: reuse an existing simulation id from $LEXSHARK_TEST_SIM_ID.
 
     Many integration tests need a simulation_id to exercise endpoints like
-    /frame and /publish. Setting ``MIROSHARK_TEST_SIM_ID=sim_xxx`` lets the
+    /frame and /publish. Setting ``LEXSHARK_TEST_SIM_ID=sim_xxx`` lets the
     suite skip the expensive "run a full simulation" step.
     """
-    sid = os.environ.get("MIROSHARK_TEST_SIM_ID") or None
+    sid = os.environ.get("LEXSHARK_TEST_SIM_ID") or None
     if not sid:
-        pytest.skip("set MIROSHARK_TEST_SIM_ID=sim_xxx to run this test")
+        pytest.skip("set LEXSHARK_TEST_SIM_ID=sim_xxx to run this test")
     return sid

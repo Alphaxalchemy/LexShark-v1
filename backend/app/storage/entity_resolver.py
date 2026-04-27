@@ -25,7 +25,7 @@ from neo4j import Session as Neo4jSession
 from ..config import Config
 from ..utils.llm_client import LLMClient, create_ner_llm_client
 
-logger = logging.getLogger('miroshark.entity_resolver')
+logger = logging.getLogger('lexshark.entity_resolver')
 
 
 _ADJUDICATION_PROMPT = """You are resolving entity duplicates in a knowledge graph.
